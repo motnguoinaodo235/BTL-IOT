@@ -1,0 +1,159 @@
+<!-- ══════════════════════════════════════════════════════
+  partials/sidebar.html — Collapsible Sidebar Navigation
+  Đồng bộ chiều cao header 64px với Topbar & CSS độc lập không lệch
+══════════════════════════════════════════════════════ -->
+<aside id="sidebar">
+  <!-- Brand Header (cao đúng 64px khớp đường kẻ ngang với Topbar) -->
+  <div class="sb-brand">
+    <div
+      class="sb-brand-logo"
+      title="BioChamber Orbit — Phòng sạch nuôi cấy"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </svg>
+    </div>
+    <div class="sb-brand-text">
+      <div class="sb-brand-title">BioChamber Orbit</div>
+      <div class="sb-brand-sub">Phòng sạch nuôi cấy</div>
+    </div>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="sb-nav">
+    <div class="sb-section-label">
+      <span>Giám sát</span>
+    </div>
+    <a
+      class="nav-item"
+      data-page="dashboard"
+      title="Dashboard"
+      onclick="navigate('dashboard')"
+    >
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="nav-label">Dashboard</span>
+    </a>
+    <a
+      class="nav-item"
+      data-page="charts"
+      title="Biểu đồ lịch sử"
+      onclick="navigate('charts')"
+    >
+      <span class="material-symbols-outlined">monitoring</span>
+      <span class="nav-label">Biểu đồ lịch sử</span>
+    </a>
+    <a
+      class="nav-item"
+      data-page="logs"
+      title="Nhật ký hoạt động"
+      onclick="navigate('logs')"
+    >
+      <span class="material-symbols-outlined">analytics</span>
+      <span class="nav-label">Nhật ký hoạt động</span>
+    </a>
+
+    <div class="sb-section-label sb-section-gap">
+      <span>Điều khiển</span>
+    </div>
+    <a
+      class="nav-item"
+      data-page="control"
+      title="Điều khiển thiết bị"
+      onclick="navigate('control')"
+    >
+      <span class="material-symbols-outlined">sensors</span>
+      <span class="nav-label">Điều khiển thiết bị</span>
+    </a>
+    <a
+      class="nav-item"
+      data-page="threshold"
+      title="Ngưỡng bù ẩm"
+      onclick="navigate('threshold')"
+    >
+      <span class="material-symbols-outlined">tune</span>
+      <span class="nav-label">Ngưỡng bù ẩm</span>
+    </a>
+    <a
+      class="nav-item"
+      data-page="schedule"
+      title="Lịch phun sương"
+      onclick="navigate('schedule')"
+    >
+      <span class="material-symbols-outlined">event_note</span>
+      <span class="nav-label">Lịch phun sương</span>
+    </a>
+    <a
+      class="nav-item"
+      data-page="smartlogic"
+      title="Smart Logic"
+      onclick="navigate('smartlogic')"
+    >
+      <span class="material-symbols-outlined">psychology</span>
+      <span class="nav-label">Smart Logic</span>
+    </a>
+
+    <div class="sb-section-label sb-section-gap">
+      <span>Hệ thống</span>
+    </div>
+    <a
+      class="nav-item"
+      data-page="devices"
+      title="Quản lý thiết bị"
+      onclick="navigate('devices')"
+    >
+      <span class="material-symbols-outlined">settings_input_component</span>
+      <span class="nav-label">Quản lý thiết bị</span>
+    </a>
+    <a
+      class="nav-item"
+      data-page="notify"
+      title="Thông báo"
+      onclick="navigate('notify')"
+    >
+      <span class="material-symbols-outlined">notifications_active</span>
+      <span class="nav-label">Thông báo</span>
+    </a>
+    <a
+      class="nav-item"
+      data-page="account"
+      title="Tài khoản"
+      onclick="navigate('account')"
+    >
+      <span class="material-symbols-outlined">account_circle</span>
+      <span class="nav-label">Tài khoản</span>
+    </a>
+  </nav>
+
+  <!-- User Footer -->
+  <div class="sb-footer">
+    <div class="sb-footer-inner">
+      <div class="sb-avatar-wrap" title="Trạng thái kết nối ESP32">
+        <div id="avatarName">VO</div>
+        <span class="ws-dot sb-ws-badge" id="wsDot"></span>
+      </div>
+      <div class="sb-user-info">
+        <p id="accountName">vopham</p>
+        <span id="wsLabel">Đang kết nối...</span>
+      </div>
+      <button
+        type="button"
+        onclick="doLogout()"
+        title="Đăng xuất"
+        class="sb-logout-btn"
+      >
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </div>
+  </div>
+</aside>
